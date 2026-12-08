@@ -17,6 +17,7 @@ from app.auth.browser import BrowserAuthManager
 from app.storage.file_storage import SharedStorage
 from app.config import get_config, normalize_language
 from app.translations import get_translations
+from app.api.steam_routes import router as steam_router
 
 # Configure logging
 config = get_config()
@@ -43,6 +44,7 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
 )
+app.include_router(steam_router)
 
 # CORS configuration — restrict to local HA origins
 app.add_middleware(
